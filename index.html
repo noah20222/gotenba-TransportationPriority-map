@@ -1073,36 +1073,6 @@ html+='<div class="legend-row">'+
 html+="<small>赤ほど優先度が高い</small>";
 }
 
-html+="<hr><b>地図上の線・範囲</b><br>";
-
-if(overlays.planning){
-html+="<div>━ · ━ 黒：都市計画区域</div>";
-}
-
-if(overlays.bus){
-html+="<div style='color:#e67e22'>━━ 路線バス</div>";
-}
-
-if(overlays.bus_stops){
-html+="<div style='color:#e67e22'>● 路線バス停</div>";
-}
-
-if(overlays.hospital_bus){
-html+="<div style='color:#8e44ad'>┄┄ 病院送迎バス</div>";
-}
-
-if(overlays.hospital_stops){
-html+="<div style='color:#8e44ad'>● 病院送迎バス停</div>";
-}
-
-if(overlays.rail){
-html+="<div style='color:#34495e'>━━ 鉄道路線</div>";
-}
-
-if(overlays.transport_area){
-html+="<div style='color:#008b8b'>▧ 公共交通利用圏</div>";
-}
-
 box.innerHTML=html;
 }
 
