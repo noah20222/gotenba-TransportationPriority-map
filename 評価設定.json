@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-06T09:41:37.459848",
+  "created_at": "2026-12-17T03:52:36.800178",
   "target_crs": "EPSG:6677",
   "top_rate": 0.2,
   "roundtrip_threshold": 50.0,
@@ -9,30 +9,63 @@
   "population_condition": "POP_T > 0",
   "young_weights": {
     "A": 30,
-    "B": 25,
+    "B": 20,
     "C": 10,
-    "D": 15,
-    "E": 15,
-    "F": 5
+    "D": 10,
+    "E": 20,
+    "F": 5,
+    "G": 5
   },
   "elder_weights": {
     "A": 30,
-    "B": 10,
-    "C": 10,
+    "B": 15,
+    "C": 5,
     "D": 20,
     "E": 5,
-    "F": 25
+    "F": 15,
+    "G": 10
   },
   "access_weights": {
-    "reachable": 0.4,
-    "roundtrip": 0.4,
-    "time": 0.2
+    "reachable": 0.25,
+    "roundtrip": 0.25,
+    "time": 0.25,
+    "transfer": 0.25
   },
   "demand_percentile": 95,
   "time_percentile": 95,
   "html_max_bytes": 25000000,
   "html_filename": "index.html",
   "missing_color": "#171717",
+  "datasets": {
+    "A": {
+      "file": "125mMESH_2020.gpkg",
+      "layer": "125mMESH_2020"
+    },
+    "B": {
+      "file": "125mMESH_運行水準評価.gpkg",
+      "layer": "mesh_service"
+    },
+    "C": {
+      "file": "市民アンケート結果.gpkg",
+      "layer": "市民アンケート結果"
+    },
+    "D": {
+      "file": "gotemba_commercial_access_125m.gpkg",
+      "layer": "commercial_access"
+    },
+    "E": {
+      "file": "gotemba_public_facility_access_125m.gpkg",
+      "layer": "facility_access"
+    },
+    "F": {
+      "file": "gotemba_hospital_access_125m.gpkg",
+      "layer": "hospital_access"
+    },
+    "G": {
+      "file": "gotemba_cityhall_access_125m.gpkg",
+      "layer": "facility_access"
+    }
+  },
   "extra_files": {
     "planning": "/content/drive/MyDrive/work/gotenba_koutsuu/都市計画区域.gpkg",
     "bus": "/content/drive/MyDrive/work/gotenba_koutsuu/バスマップルート_御殿場周辺.gpkg",
@@ -43,13 +76,15 @@
     "transport_area": "/content/drive/MyDrive/work/gotenba_koutsuu/総合評価/公共交通利用圏(鉄道+路線バス).gpkg"
   },
   "notes": [
-    "A〜Fを毎回再計算",
+    "A〜Gを毎回再計算",
+    "G市役所・支所はD〜Fと同じアクセス評価式",
+    "Gは不便地域の抽出条件に含めない",
     "若年・高齢者の評価対象を別々に判定",
     "公共交通空白地域は両パターンの対象",
     "往復可能率の欠損は0%とみなさない",
     "需要の標準化は95パーセンタイルと対数変換",
     "市民ニーズは地区単位で最小最大標準化",
-    "アクセス評価は到達40%、往復40%、時間20%",
+    "アクセス評価は到達25%、往復25%、時間25%、乗換25%",
     "各パターンの評価完了メッシュから上位20%を抽出",
     "両方で上位20%なら最優先",
     "HTMLは人口1人以上のみ表示",
